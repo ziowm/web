@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulting Projects - Moiz Uddin</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .proj-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .proj-card {
+      padding: 0; display: grid;
+      grid-template-columns: 8px 1fr; overflow: hidden;
+    }
+    .proj-accent { border-radius: 16px 0 0 16px; flex-shrink: 0; }
+    .pa-blue   { background: linear-gradient(180deg, #6cbdf8, #2e8fe4); }
+    .pa-green  { background: linear-gradient(180deg, #5dd87a, #2a8c30); }
+    .pa-purple { background: linear-gradient(180deg, #d090f0, #8040c0); }
+
+    .proj-body { padding: 26px 28px; }
+
+    .proj-head {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 8px;
+    }
+    .proj-title-group { flex: 1; min-width: 0; }
+    .proj-name {
+      font-weight: 900; font-size: 1.18rem;
+      letter-spacing: -0.025em; color: var(--text); margin-bottom: 3px;
+    }
+    .proj-sub {
+      font-weight: 700; font-size: 0.71rem;
+      color: var(--text-dim); letter-spacing: 0.02em;
+    }
+
+    .proj-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .proj-badge {
+      font-weight: 800; font-size: 0.59rem; letter-spacing: 0.09em;
+      text-transform: uppercase; padding: 3px 10px;
+      border-radius: 100px; border: 1.5px solid; white-space: nowrap;
+    }
+    .pb-blue   { color: var(--blue);   background: var(--blue-dim);       border-color: rgba(46,143,228,0.3); }
+    .pb-green  { color: #2a8c30;       background: rgba(42,140,48,0.1);   border-color: rgba(42,140,48,0.28); }
+    .pb-purple { color: #8040c0;       background: rgba(128,64,192,0.1);  border-color: rgba(128,64,192,0.28); }
+
+    .proj-impact {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 10px 15px;
+      background: rgba(255,255,255,0.68);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: 10px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+      margin-bottom: 14px;
+    }
+
+    .proj-desc {
+      font-size: 0.89rem; line-height: 1.74;
+      color: var(--text-muted); font-weight: 600; margin-bottom: 14px;
+    }
+    .proj-desc strong { color: var(--text); font-weight: 800; }
+    .proj-desc a { color: var(--blue); font-weight: 800; text-decoration: none; }
+    .proj-desc a:hover { text-decoration: underline; }
+
+    .proj-bullets {
+      list-style: none; display: flex; flex-direction: column; gap: 9px;
+      margin-bottom: 16px;
+    }
+    .proj-bullets li {
+      display: flex; gap: 11px;
+      font-size: 0.87rem; line-height: 1.64;
+      color: var(--text-muted); font-weight: 600;
+    }
+    .proj-bullets li::before {
+      content: ''; display: block; width: 6px; height: 6px;
+      background: var(--purple); border-radius: 50%;
+      flex-shrink: 0; margin-top: 7px;
+    }
+    .bullets-blue li::before  { background: var(--blue); }
+    .bullets-green li::before { background: var(--green); }
+
+    /* Deliverable block */
+    .deliverable-block {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(255,255,255,0.88);
+      border-radius: 10px;
+      box-shadow: 0 1px 7px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+      margin-bottom: 16px;
+    }
+    .deliverable-icon { font-size: 0.82rem; color: var(--purple); margin-top: 2px; flex-shrink: 0; }
+    .deliverable-icon.blue  { color: var(--blue); }
+    .deliverable-icon.green { color: var(--green); }
+    .deliverable-text {
+      font-size: 0.85rem; line-height: 1.6;
+      color: var(--text-muted); font-weight: 700;
+    }
+    .deliverable-text strong { color: var(--text); font-weight: 900; }
+
+    .proj-footer {
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .proj-tags  { display: flex; flex-wrap: wrap; gap: 6px; }
+    .proj-links { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 800; font-size: 0.72rem;
+      padding: 6px 16px; border-radius: 100px;
+      text-decoration: none; border: 1.5px solid;
+      transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .pl-live { color: var(--blue); background: var(--blue-dim); border-color: rgba(46,143,228,0.32); }
+    .pl-live:hover { background: rgba(46,143,228,0.22); transform: translateY(-2px); }
+
+    /* Cross-link banner */
+    .crosslink-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, rgba(42,140,48,0.09), rgba(42,140,48,0.04));
+      border: 1.5px solid rgba(42,140,48,0.22);
+      border-radius: var(--r); margin-bottom: 36px;
+    }
+    .crosslink-text {
+      font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    }
+    .crosslink-text strong { color: var(--text); font-weight: 900; }
+    .crosslink-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-weight: 800; font-size: 0.76rem;
+      padding: 8px 18px; border-radius: 100px;
+      text-decoration: none; color: var(--green);
+      background: rgba(42,140,48,0.09);
+      border: 1.5px solid rgba(42,140,48,0.3);
+      transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap;
+    }
+    .crosslink-btn:hover { background: rgba(42,140,48,0.16); transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div class="page-flash"></div>
+
+  <div id="topbar">
+    <a href="../index.html" class="back-btn" id="back-link">
+      <i class="fas fa-chevron-left"></i> Wii Menu
+    </a>
+    <span class="topbar-title">Consulting Projects</span>
+    <span class="topbar-badge badge-purple">Consulting</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <h1 class="pg-title">Consulting</h1>
+      <div class="pg-line" style="background:linear-gradient(90deg,rgba(128,64,192,0.4),transparent)"></div>
+    </div>
+
+    <div class="crosslink-banner reveal">
+      <span class="crosslink-text">Also check out <strong>Software Engineering Projects</strong> - distributed systems, ML pipelines, and deployed web apps.</span>
+      <a href="projects-se.html" class="crosslink-btn">
+        <i class="fas fa-code"></i> View SE Projects &rarr;
+      </a>
+    </div>
+
+    <div class="proj-list">
+
+      <!-- Customer Retention Strategy -->
+      <div class="wii-card proj-card reveal rd1">
+        <div class="proj-accent pa-blue"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">Customer Retention Strategy</div>
+              <div class="proj-sub">NLP Market Research - Astound Broadband</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-blue">Python</span>
+            <span class="proj-badge pb-blue">VADER NLP</span>
+            <span class="proj-badge pb-blue">PRAW</span>
+            <span class="proj-badge pb-blue">BeautifulSoup4</span>
+            <span class="proj-badge pb-blue">Market Research</span>
+          </div>
+          <div class="proj-impact">
+            <span class="impact-chip ic-blue">14K+ reviews analyzed</span>
+            <span class="impact-chip ic-blue">4 ISP competitors</span>
+            <span class="impact-chip ic-blue">266 Reddit posts</span>
+            <span class="impact-chip ic-blue">57-term custom lexicon</span>
+          </div>
+          <p class="proj-desc">
+            Engineered a <strong>dual-source real-time sentiment platform</strong> combining Reddit (PRAW, 266 posts) with a Google Reviews pipeline (3,270 reviews, 43 locations). Built a custom VADER lexicon with 57 ISP-specific terms, surfacing a -0.15 Reddit vs. +0.81 Google sentiment gap across Xfinity, Spectrum, Verizon, and AT&amp;T. Scraped and analyzed 14K+ competitor reviews to identify churn drivers in the 18-35 demographic.
+          </p>
+          <ul class="proj-bullets bullets-blue">
+            <li>Identified a significant platform-dependent sentiment gap - public Reddit perception diverges sharply from curated Google Reviews.</li>
+            <li>Isolated the 18-35 demographic as the highest churn-risk segment based on review content and engagement patterns.</li>
+            <li>Produced go-to-market strategy and competitive intelligence report delivered to VP of Marketing and C-suite.</li>
+          </ul>
+          <div class="deliverable-block">
+            <span class="deliverable-icon blue"><i class="fas fa-file-powerpoint"></i></span>
+            <span class="deliverable-text"><strong>Deliverable:</strong> Go-to-market strategy presentation delivered to VP of Marketing and C-suite at Astound Broadband.</span>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Sentiment Analysis</span>
+              <span class="tag">Competitive Intelligence</span>
+              <span class="tag">Executive Presentation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- madelynblair.com SEO Growth -->
+      <div class="wii-card proj-card reveal rd2">
+        <div class="proj-accent pa-green"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">madelynblair.com SEO Growth</div>
+              <div class="proj-sub">Full-funnel SEO Strategy - Pelerei LLC</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-green">SEO</span>
+            <span class="proj-badge pb-green">Google Analytics (GA4)</span>
+            <span class="proj-badge pb-green">Search Console</span>
+            <span class="proj-badge pb-green">Keyword Research</span>
+            <span class="proj-badge pb-green">Content Strategy</span>
+          </div>
+          <div class="proj-impact">
+            <span class="impact-chip ic-green">418% total traffic growth</span>
+            <span class="impact-chip ic-green">22% conversion rate lift</span>
+            <span class="impact-chip ic-green">30% CTR increase</span>
+            <span class="impact-chip ic-green">41K+ site visitors</span>
+          </div>
+          <p class="proj-desc">
+            Led a <strong>full-funnel SEO engagement</strong> for <a href="https://madelynblair.com" target="_blank" rel="noopener">madelynblair.com</a>, growing organic traffic by 418% over the engagement period. Executed end-to-end: technical site architecture improvements, audience-driven keyword research, and content strategy - tracked throughout via GA4 and Google Search Console.
+          </p>
+          <ul class="proj-bullets bullets-green">
+            <li>Audited and restructured site architecture for crawlability, page speed, and internal linking - resolving technical SEO blockers limiting organic indexing.</li>
+            <li>Conducted audience and keyword research to identify high-intent, low-competition search terms aligned with the client's niche, informing a targeted content roadmap.</li>
+            <li>Analyzed engagement and viewership data across digital platforms to refine content strategy, achieving a 30% increase in click-through rates.</li>
+            <li>Tracked all growth metrics via GA4 and Search Console, iterating on strategy based on performance signals to sustain compounding traffic gains.</li>
+          </ul>
+          <div class="deliverable-block">
+            <span class="deliverable-icon green"><i class="fas fa-chart-line"></i></span>
+            <span class="deliverable-text"><strong>Result:</strong> 418% total organic traffic growth, 22% improvement in lead conversion rate, and 41K+ total visitors - sustained over the full engagement at Pelerei LLC.</span>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Technical SEO</span>
+              <span class="tag">Content Strategy</span>
+              <span class="tag">Conversion Optimization</span>
+              <span class="tag">GA4</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://madelynblair.com" target="_blank" rel="noopener" class="proj-link pl-live">
+                <i class="fas fa-external-link-alt"></i> Live Site
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Civic Participation Risk Index -->
+      <div class="wii-card proj-card reveal rd3">
+        <div class="proj-accent pa-purple"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">Civic Participation Risk Index</div>
+              <div class="proj-sub">County-level Risk Model - Southern Poverty Law Center</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-purple">Python</span>
+            <span class="proj-badge pb-purple">SQL</span>
+            <span class="proj-badge pb-purple">Tableau</span>
+            <span class="proj-badge pb-purple">Data Modeling</span>
+            <span class="proj-badge pb-purple">Policy Research</span>
+          </div>
+          <p class="proj-desc">
+            Constructed a <strong>weighted county-level composite risk index</strong> for the Southern Poverty Law Center via iConsultancy, combining demographic, historical, and socioeconomic variables into a single actionable metric for identifying counties at risk of low civic participation.
+          </p>
+          <ul class="proj-bullets">
+            <li>Applied multi-criteria decision analysis to weight and combine variables across demographic, socioeconomic, and historical datasets.</li>
+            <li>Designed interactive Tableau dashboards enabling SPLC analysts to filter, visualize, and drill into risk scores across hundreds of counties.</li>
+            <li>Delivered county rankings and a written recommendations report to SPLC stakeholders for outreach prioritization.</li>
+          </ul>
+          <div class="deliverable-block">
+            <span class="deliverable-icon"><i class="fas fa-chart-bar"></i></span>
+            <span class="deliverable-text"><strong>Deliverable:</strong> Interactive Tableau dashboard + county risk rankings report delivered to the Southern Poverty Law Center.</span>
+          </div>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Composite Indexing</span>
+              <span class="tag">Geospatial Analysis</span>
+              <span class="tag">Stakeholder Delivery</span>
+              <span class="tag">iConsultancy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.getElementById('back-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const flash = document.querySelector('.page-flash');
+      flash.style.animation = 'none'; flash.style.opacity = '1';
+      const href = this.href;
+      setTimeout(() => { window.location.href = href; }, 180);
+    });
+  </script>
+</body>
+</html>

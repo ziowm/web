@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Moiz Uddin</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 22px; align-items: start;
+    }
+    @media (max-width: 840px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .left-col  { display: flex; flex-direction: column; gap: 14px; }
+    .right-col { display: flex; flex-direction: column; gap: 14px; }
+
+    /* ── Mii hero card ── */
+    .mii-hero-card {
+      padding: 36px 26px 30px;
+      text-align: center;
+      display: flex; flex-direction: column;
+      align-items: center;
+    }
+
+    .mii-img-wrap {
+      width: 120px; height: 168px;
+      position: relative;
+      animation: miiFloat 3.4s ease-in-out infinite;
+      margin-bottom: 8px;
+    }
+    @keyframes miiFloat {
+      0%,100% { transform: translateY(0) rotate(-1.2deg); }
+      50%      { transform: translateY(-11px) rotate(1.4deg); }
+    }
+    .mii-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.26));
+    }
+
+    .mii-shadow {
+      width: 64px; height: 12px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.2), transparent);
+      border-radius: 50%; margin-bottom: 22px;
+      animation: shadowPulse 3.4s ease-in-out infinite;
+    }
+    @keyframes shadowPulse {
+      0%,100% { transform: scaleX(1); opacity: 0.52; }
+      50%      { transform: scaleX(0.74); opacity: 0.24; }
+    }
+
+    .mii-name-plate {
+      background: linear-gradient(180deg, #5aaef7 0%, #2e8fe4 55%, #1a6fc0 100%);
+      color: #fff; font-weight: 900; font-size: 1.08rem;
+      padding: 8px 32px; border-radius: 100px;
+      box-shadow: 0 3px 0 rgba(20,80,160,0.32),
+                  inset 0 1.5px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.04);
+      position: relative; overflow: hidden; margin-bottom: 7px;
+    }
+    .mii-name-plate::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+      background: rgba(255,255,255,0.24); border-radius: 100px 100px 0 0;
+    }
+
+    .mii-role {
+      font-size: 0.77rem; font-weight: 700;
+      color: var(--text-dim); margin-bottom: 18px;
+    }
+
+    /* ── Stats grid ── */
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+
+    .stat-block {
+      padding: 20px 12px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255,255,255,0.88);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.82);
+      text-align: center;
+      transition: transform 0.26s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .stat-block::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 45%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55), transparent);
+      border-radius: 14px 14px 0 0; pointer-events: none;
+    }
+    .stat-block:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.88);
+    }
+
+    .stat-val {
+      font-weight: 900; font-size: 2.1rem;
+      color: var(--blue); line-height: 1;
+      margin-bottom: 5px; display: block;
+    }
+    .stat-lbl {
+      font-weight: 800; font-size: 0.59rem;
+      text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--text-dim); display: block;
+    }
+
+    /* ── Bio card ── */
+    .bio-card { padding: 28px 26px; }
+    .bio-card p {
+      font-size: 0.95rem; line-height: 1.84;
+      color: var(--text-muted); font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .bio-card p:last-child { margin-bottom: 0; }
+    .bio-card p strong { color: var(--text); font-weight: 800; }
+    .bio-card p .acc   { color: var(--blue); font-weight: 800; }
+
+    /* ── Info blocks ── */
+    .info-block { padding: 24px 26px; }
+
+    .edu-degree { font-weight: 900; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .edu-school { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .edu-note   { font-size: 0.72rem; font-weight: 600; color: var(--text-dim); }
+    .edu-ms {
+      margin-top: 16px; padding-top: 16px;
+      border-top: 1.5px solid rgba(0,0,0,0.07);
+    }
+
+    .cert-row {
+      display: flex; align-items: center; gap: 11px;
+      margin-bottom: 12px; font-size: 0.875rem; font-weight: 700;
+      color: var(--text-muted);
+    }
+    .cert-row:last-child { margin-bottom: 0; }
+
+    .cert-ic {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(180deg, #fff, #edf1fa);
+      border: 1.5px solid var(--grey);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem; color: var(--blue); flex-shrink: 0;
+      box-shadow: 0 1px 0 rgba(100,110,140,0.12),
+                  inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .currently-row {
+      display: flex; align-items: center; gap: 11px;
+      margin-bottom: 12px; font-size: 0.875rem;
+      font-weight: 700; color: var(--text-muted);
+    }
+    .currently-row:last-child { margin-bottom: 0; }
+
+    .curr-ic {
+      width: 32px; height: 32px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.84rem; color: #fff; flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2),
+                  inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+    .ci-blue  { background: linear-gradient(135deg, #5aaef7, #2e8fe4); }
+    .ci-green { background: linear-gradient(135deg, #69db7c, #2f9e44); }
+
+    /* ── Quick links row ── */
+    .quick-links {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px;
+    }
+    .ql-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-weight: 800; font-size: 0.72rem; letter-spacing: 0.02em;
+      padding: 7px 16px; border-radius: 100px;
+      text-decoration: none; border: 1.5px solid; transition: all 0.15s;
+    }
+    .ql-gh {
+      color: var(--text-muted);
+      background: linear-gradient(180deg,#fff,#eef0f9);
+      border-color: var(--grey);
+    }
+    .ql-gh:hover { border-color: #444; color: #222; transform: translateY(-1px); }
+    .ql-li {
+      color: #0a66c2;
+      background: rgba(10,102,194,0.08);
+      border-color: rgba(10,102,194,0.3);
+    }
+    .ql-li:hover { background: rgba(10,102,194,0.15); transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+  <div class="page-flash"></div>
+
+  <div id="topbar">
+    <a href="../index.html" class="back-btn" id="back-link">
+      <i class="fas fa-chevron-left"></i> Wii Menu
+    </a>
+    <span class="topbar-title">About Me</span>
+    <span class="topbar-badge badge-blue">Mii Channel</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <h1 class="pg-title">About</h1>
+      <div class="pg-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <!-- Left column -->
+      <div class="left-col">
+        <div class="wii-card mii-hero-card reveal rd1">
+          <div class="mii-img-wrap">
+            <img src="../character.png" alt="Moiz Mii Character">
+          </div>
+          <div class="mii-shadow"></div>
+          <div class="mii-name-plate">Moiz Uddin</div>
+          <div class="mii-role">Software Engineer &nbsp;&middot;&nbsp; ML &nbsp;&middot;&nbsp; Cloud</div>
+          <div class="avail-badge">
+            <span class="avail-dot"></span>
+            Open to opportunities
+          </div>
+          <div class="quick-links" style="margin-top:16px;">
+            <a href="https://github.com/ziowm" target="_blank" rel="noopener" class="ql-btn ql-gh">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <a href="https://linkedin.com/in/ziowm" target="_blank" rel="noopener" class="ql-btn ql-li">
+              <i class="fab fa-linkedin-in"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-block reveal rd1">
+            <span class="stat-val" data-target="71" data-suffix="%">0%</span>
+            <span class="stat-lbl">ML Accuracy</span>
+          </div>
+          <div class="stat-block reveal rd2">
+            <span class="stat-val" data-target="348" data-suffix="%">0%</span>
+            <span class="stat-lbl">YoY Traffic</span>
+          </div>
+          <div class="stat-block reveal rd3">
+            <span class="stat-val" data-target="41" data-suffix="K+">0K+</span>
+            <span class="stat-lbl">Chatbot Users</span>
+          </div>
+          <div class="stat-block reveal rd4">
+            <span class="stat-val" data-target="11" data-suffix="K+/qtr">0K+/qtr</span>
+            <span class="stat-lbl">Cost Savings</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+        <div class="wii-card bio-card reveal rd1">
+          <div class="info-label">Bio</div>
+          <p>I'm a <strong>software engineering student at the University of Maryland</strong> (Dean's List), pursuing a B.S. in Information Science with a focus on machine learning and distributed systems. I'm also a <span class="acc">Teaching Assistant</span> for Dynamic Web Applications, and continuing to an M.S. program starting <span class="acc">Fall 2026</span>.</p>
+          <p>My work spans from building <strong>production ML pipelines</strong> trained on thousands of real data points, to architecting <strong>fault-tolerant distributed systems</strong> deployed on GCP and Fly.io, to executing data-driven strategies with measurable business impact.</p>
+          <p>I've presented findings to C-suite and VP-level stakeholders, shipped tools saving teams <strong>$11K+ per quarter</strong>, and built AI systems achieving 95% user satisfaction across 41K+ users.</p>
+        </div>
+
+        <div class="wii-card info-block reveal rd2">
+          <div class="info-label">Education</div>
+          <div class="edu-degree">B.S. Information Science</div>
+          <div class="edu-school">University of Maryland - Dean's List</div>
+          <div class="edu-note">Aug 2022 - May 2026</div>
+          <div class="edu-degree edu-ms">M.S. (Continuing)</div>
+          <div class="edu-school">University of Maryland</div>
+          <div class="edu-note">Starting Fall 2026</div>
+        </div>
+
+        <div class="wii-card info-block reveal rd3">
+          <div class="info-label">Certifications</div>
+          <div class="cert-row">
+            <div class="cert-ic"><i class="fab fa-aws"></i></div>
+            AWS Certified Cloud Practitioner
+          </div>
+          <div class="cert-row">
+            <div class="cert-ic"><i class="fab fa-google"></i></div>
+            Google AI Essentials
+          </div>
+          <div class="cert-row">
+            <div class="cert-ic"><i class="fas fa-shield-alt"></i></div>
+            CyberPatriot Platinum - National Top 200
+          </div>
+        </div>
+
+        <div class="wii-card info-block reveal rd4">
+          <div class="info-label">Currently</div>
+          <div class="currently-row">
+            <div class="curr-ic ci-blue"><i class="fas fa-chalkboard-teacher"></i></div>
+            TA - INST377 Dynamic Web Apps - UMD
+          </div>
+          <div class="currently-row">
+            <div class="curr-ic ci-green"><i class="fas fa-graduation-cap"></i></div>
+            Preparing for M.S. program, Fall 2026
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reveal on scroll
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // Animated counters
+    const statObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el     = e.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix;
+        let start = null;
+        (function step(ts) {
+          if (!start) start = ts;
+          const p    = Math.min((ts - start) / 1500, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(ease * target) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+        statObs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.stat-val').forEach(el => statObs.observe(el));
+
+    // Back button flash
+    document.getElementById('back-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const flash = document.querySelector('.page-flash');
+      flash.style.animation = 'none';
+      flash.style.opacity = '1';
+      const href = this.href;
+      setTimeout(() => { window.location.href = href; }, 180);
+    });
+  </script>
+</body>
+</html>

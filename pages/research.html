@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research - Moiz Uddin</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .research-list { display: flex; flex-direction: column; gap: 22px; }
+
+    .research-card {
+      padding: 0; display: grid;
+      grid-template-columns: 8px 1fr; overflow: hidden;
+    }
+    .rc-accent { border-radius: 16px 0 0 16px; flex-shrink: 0; }
+    .rca-red    { background: linear-gradient(180deg, #fc8080, #dc2e2e); }
+    .rca-blue   { background: linear-gradient(180deg, #6cbdf8, #2e8fe4); }
+    .rca-orange { background: linear-gradient(180deg, #ffd060, #d08010); }
+
+    .rc-body { padding: 28px 30px; }
+
+    .rc-head {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 5px;
+    }
+    .rc-title {
+      font-weight: 900; font-size: 1.2rem;
+      letter-spacing: -0.025em; color: var(--text);
+    }
+    .rc-type {
+      font-weight: 800; font-size: 0.62rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 13px; border-radius: 100px; border: 1.5px solid;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .rt-sim      { color: var(--red);    background: var(--red-dim);          border-color: rgba(220,46,46,0.28); }
+    .rt-nlp      { color: var(--blue);   background: var(--blue-dim);         border-color: rgba(46,143,228,0.3); }
+    .rt-analysis { color: #d08010;       background: rgba(208,128,16,0.1);    border-color: rgba(208,128,16,0.28); }
+
+    .rc-meta {
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .rc-org { font-weight: 800; font-size: 0.9rem; color: var(--blue); }
+    .rc-org-orange { color: #d08010; }
+
+    /* Key findings pills */
+    .rc-findings {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px; margin-bottom: 20px;
+    }
+    .finding-pill {
+      background: rgba(255,255,255,0.78);
+      border: 1.5px solid rgba(255,255,255,0.92);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.09),
+                  inset 0 1px 0 rgba(255,255,255,0.85);
+      padding: 16px 10px; text-align: center;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+    }
+    .finding-pill:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 10px 24px rgba(0,0,0,0.13), inset 0 1px 0 rgba(255,255,255,0.9); }
+
+    .fp-val {
+      font-weight: 900; font-size: 1.45rem;
+      line-height: 1; display: block; margin-bottom: 5px;
+    }
+    .fp-val.red    { color: var(--red); }
+    .fp-val.blue   { color: var(--blue); }
+    .fp-val.orange { color: #d08010; }
+
+    .fp-lbl {
+      font-weight: 700; font-size: 0.59rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-dim); display: block;
+    }
+
+    /* Bullets */
+    .rc-bullets {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 10px; margin-bottom: 18px;
+    }
+    .rc-bullets li {
+      display: flex; gap: 11px;
+      font-size: 0.895rem; line-height: 1.68;
+      color: var(--text-muted); font-weight: 600;
+    }
+    .rc-bullets li::before {
+      content: ''; display: block; width: 6px; height: 6px;
+      background: var(--blue); border-radius: 50%;
+      flex-shrink: 0; margin-top: 8px;
+    }
+    .rc-bullets.red li::before    { background: var(--red); }
+    .rc-bullets.orange li::before { background: #d08010; }
+
+    /* Takeaway */
+    .rc-takeaway {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.62);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: 11px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.07),
+                  inset 0 1px 0 rgba(255,255,255,0.8);
+      margin-bottom: 18px;
+    }
+    .rc-takeaway-icon { font-size: 0.82rem; color: var(--blue); margin-top: 2px; flex-shrink: 0; }
+    .rc-takeaway-icon.red    { color: var(--red); }
+    .rc-takeaway-icon.orange { color: #d08010; }
+    .rc-takeaway-text {
+      font-size: 0.86rem; line-height: 1.62;
+      color: var(--text-muted); font-weight: 700;
+    }
+    .rc-takeaway-text strong { color: var(--text); font-weight: 900; }
+
+    .rc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  </style>
+</head>
+<body>
+  <div class="page-flash"></div>
+
+  <div id="topbar">
+    <a href="../index.html" class="back-btn" id="back-link">
+      <i class="fas fa-chevron-left"></i> Wii Menu
+    </a>
+    <span class="topbar-title">Research</span>
+    <span class="topbar-badge badge-orange">Research Channel</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <h1 class="pg-title">Research</h1>
+      <div class="pg-line" style="background:linear-gradient(90deg,rgba(208,128,16,0.4),transparent)"></div>
+    </div>
+
+    <div class="research-list">
+
+      <!-- GenAI & Critical Thinking -->
+      <div class="wii-card research-card reveal rd1">
+        <div class="rc-accent rca-red"></div>
+        <div class="rc-body">
+          <div class="rc-head">
+            <div class="rc-title">GenAI &amp; Critical Thinking</div>
+            <span class="rc-type rt-sim">Agent Simulation</span>
+          </div>
+          <div class="rc-meta">
+            <span class="rc-org">Pelerei LLC</span>
+          </div>
+
+          <div class="rc-findings">
+            <div class="finding-pill">
+              <span class="fp-val red">400</span>
+              <span class="fp-lbl">Simulated Students</span>
+            </div>
+            <div class="finding-pill">
+              <span class="fp-val red">4</span>
+              <span class="fp-lbl">Learning Scenarios</span>
+            </div>
+            <div class="finding-pill">
+              <span class="fp-val red">+33.6%</span>
+              <span class="fp-lbl">High-Confidence Gain</span>
+            </div>
+            <div class="finding-pill">
+              <span class="fp-val red">-36.7%</span>
+              <span class="fp-lbl">Low-Confidence Loss</span>
+            </div>
+          </div>
+
+          <ul class="rc-bullets red">
+            <li>Built a Python agent simulation modeling GenAI's impact on critical thinking across 400 student agents and 4 distinct learning scenarios using the OpenAI API.</li>
+            <li>Measured outcomes across high-confidence and low-confidence learner profiles, comparing GenAI-assisted vs. unassisted conditions.</li>
+            <li>High-confidence students demonstrated a +33.6% improvement in critical thinking scores; low-confidence students regressed by -36.7%.</li>
+          </ul>
+
+          <div class="rc-takeaway">
+            <span class="rc-takeaway-icon red"><i class="fas fa-lightbulb"></i></span>
+            <span class="rc-takeaway-text"><strong>Key finding:</strong> GenAI tools amplify existing cognitive tendencies rather than uniformly improving or degrading critical thinking - self-confidence is the pivotal mediating variable.</span>
+          </div>
+
+          <div class="rc-tags">
+            <span class="tag">Python</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">Agent Simulation</span>
+            <span class="tag">Behavioral Research</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISP Sentiment Gap Analysis -->
+      <div class="wii-card research-card reveal rd2">
+        <div class="rc-accent rca-blue"></div>
+        <div class="rc-body">
+          <div class="rc-head">
+            <div class="rc-title">ISP Sentiment Gap Analysis</div>
+            <span class="rc-type rt-nlp">NLP Research</span>
+          </div>
+          <div class="rc-meta">
+            <span class="rc-org">Astound Broadband</span>
+          </div>
+
+          <div class="rc-findings">
+            <div class="finding-pill">
+              <span class="fp-val blue">14K+</span>
+              <span class="fp-lbl">Reviews Analyzed</span>
+            </div>
+            <div class="finding-pill">
+              <span class="fp-val blue">266</span>
+              <span class="fp-lbl">Reddit Posts</span>
+            </div>
+            <div class="finding-pill">
+              <span class="fp-val blue">-0.15</span>
+              <span class="fp-lbl">Reddit Sentiment</span>
+            </div>
+            <div class="finding-pill">
+              <span class="fp-val blue">+0.81</span>
+              <span class="fp-lbl">Google Sentiment</span>
+            </div>
+          </div>
+
+          <ul class="rc-bullets">
+            <li>Engineered a dual-source real-time sentiment platform combining Reddit (PRAW, 266 posts) with a Google Reviews pipeline (3,270 reviews, 43 locations).</li>
+            <li>Built a custom VADER lexicon with 57 ISP-specific domain terms to improve accuracy over the default model.</li>
+            <li>Surfaced a -0.15 Reddit vs. +0.81 Google sentiment gap across 4 ISP competitors (Xfinity, Spectrum, Verizon, AT&amp;T).</li>
+            <li>Scraped and NLP-analyzed 14K+ customer reviews to identify churn drivers in the 18-35 demographic; presented findings to VP of Marketing and C-suite.</li>
+          </ul>
+
+          <div class="rc-takeaway">
+            <span class="rc-takeaway-icon"><i class="fas fa-lightbulb"></i></span>
+            <span class="rc-takeaway-text"><strong>Key finding:</strong> A substantial platform-dependent sentiment gap exists - public perception on Reddit diverges sharply from curated Google Reviews, signaling an untapped opportunity to address churn through reputation management in organic channels.</span>
+          </div>
+
+          <div class="rc-tags">
+            <span class="tag">Python</span>
+            <span class="tag">VADER NLP</span>
+            <span class="tag">PRAW</span>
+            <span class="tag">BeautifulSoup4</span>
+            <span class="tag">Sentiment Analysis</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Civic Participation Risk Index -->
+      <div class="wii-card research-card reveal rd3">
+        <div class="rc-accent rca-orange"></div>
+        <div class="rc-body">
+          <div class="rc-head">
+            <div class="rc-title">Civic Participation Risk Index</div>
+            <span class="rc-type rt-analysis">Data Analysis</span>
+          </div>
+          <div class="rc-meta">
+            <span class="rc-org rc-org-orange">Southern Poverty Law Center - via iConsultancy</span>
+          </div>
+
+          <ul class="rc-bullets orange">
+            <li>Constructed a weighted county-level composite risk index for the SPLC to identify and prioritize counties at risk of low civic participation.</li>
+            <li>Combined demographic, historical, and socioeconomic variables into a single composite metric using multi-criteria decision analysis.</li>
+            <li>Designed interactive Tableau dashboards enabling SPLC analysts to filter, visualize, and act on risk scores across hundreds of counties.</li>
+            <li>Delivered actionable county rankings and a written recommendations report to SPLC stakeholders.</li>
+          </ul>
+
+          <div class="rc-takeaway">
+            <span class="rc-takeaway-icon orange"><i class="fas fa-lightbulb"></i></span>
+            <span class="rc-takeaway-text"><strong>Impact:</strong> Provided SPLC with a data-driven prioritization framework to allocate outreach resources to the highest-risk counties most efficiently.</span>
+          </div>
+
+          <div class="rc-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Data Modeling</span>
+            <span class="tag">Policy Research</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.getElementById('back-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const flash = document.querySelector('.page-flash');
+      flash.style.animation = 'none'; flash.style.opacity = '1';
+      const href = this.href;
+      setTimeout(() => { window.location.href = href; }, 180);
+    });
+  </script>
+</body>
+</html>

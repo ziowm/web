@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software Engineering Projects - Moiz Uddin</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .proj-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+
+    /* Accent bar card */
+    .proj-card {
+      padding: 0; display: grid;
+      grid-template-columns: 8px 1fr; overflow: hidden;
+    }
+    .proj-accent { border-radius: 16px 0 0 16px; flex-shrink: 0; }
+    .pa-blue   { background: linear-gradient(180deg, #6cbdf8, #2e8fe4); }
+    .pa-green  { background: linear-gradient(180deg, #5dd87a, #2a8c30); }
+    .pa-orange { background: linear-gradient(180deg, #ffd060, #d08010); }
+    .pa-red    { background: linear-gradient(180deg, #fc8080, #dc2e2e); }
+    .pa-teal   { background: linear-gradient(180deg, #46d8e8, #0897a7); }
+
+    .proj-body { padding: 26px 28px; }
+
+    .proj-head {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 8px;
+    }
+    .proj-title-group { flex: 1; min-width: 0; }
+    .proj-name {
+      font-weight: 900; font-size: 1.18rem;
+      letter-spacing: -0.025em; color: var(--text); margin-bottom: 3px;
+    }
+    .proj-sub {
+      font-weight: 700; font-size: 0.71rem;
+      color: var(--text-dim); letter-spacing: 0.02em;
+    }
+
+    /* Tech badges */
+    .proj-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .proj-badge {
+      font-weight: 800; font-size: 0.59rem; letter-spacing: 0.09em;
+      text-transform: uppercase; padding: 3px 10px;
+      border-radius: 100px; border: 1.5px solid; white-space: nowrap;
+    }
+    .pb-blue   { color: var(--blue);   background: var(--blue-dim);       border-color: rgba(46,143,228,0.3); }
+    .pb-green  { color: #2a8c30;       background: rgba(42,140,48,0.1);   border-color: rgba(42,140,48,0.28); }
+    .pb-orange { color: #d08010;       background: rgba(208,128,16,0.1);  border-color: rgba(208,128,16,0.28); }
+    .pb-red    { color: var(--red);    background: var(--red-dim);        border-color: rgba(220,46,46,0.28); }
+    .pb-teal   { color: #0897a7;       background: rgba(8,151,167,0.1);   border-color: rgba(8,151,167,0.28); }
+
+    /* Impact row */
+    .proj-impact {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 10px 15px;
+      background: rgba(255,255,255,0.68);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: 10px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.8);
+      margin-bottom: 14px;
+    }
+    .ic-teal { color: #0897a7; background: rgba(8,151,167,0.1); border-color: rgba(8,151,167,0.28); }
+
+    /* Description */
+    .proj-desc {
+      font-size: 0.89rem; line-height: 1.74;
+      color: var(--text-muted); font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .proj-desc strong { color: var(--text); font-weight: 800; }
+
+    /* Bullet points */
+    .proj-bullets {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 9px; margin-bottom: 16px;
+    }
+    .proj-bullets li {
+      display: flex; gap: 11px;
+      font-size: 0.87rem; line-height: 1.64;
+      color: var(--text-muted); font-weight: 600;
+    }
+    .proj-bullets li::before {
+      content: ''; display: block; width: 6px; height: 6px;
+      background: var(--blue); border-radius: 50%;
+      flex-shrink: 0; margin-top: 7px;
+    }
+
+    /* Footer row */
+    .proj-footer {
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-top: 4px;
+    }
+    .proj-tags  { display: flex; flex-wrap: wrap; gap: 6px; }
+    .proj-links { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .proj-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 800; font-size: 0.72rem;
+      padding: 6px 16px; border-radius: 100px;
+      text-decoration: none; border: 1.5px solid;
+      transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .pl-gh {
+      color: var(--text-muted);
+      background: linear-gradient(180deg, #fff, #eef0f9);
+      border-color: var(--grey);
+    }
+    .pl-gh:hover { border-color: #444; color: #222; transform: translateY(-2px); }
+    .pl-live {
+      color: var(--blue); background: var(--blue-dim);
+      border-color: rgba(46,143,228,0.32);
+    }
+    .pl-live:hover { background: rgba(46,143,228,0.22); transform: translateY(-2px); }
+
+    /* Cross-link banner */
+    .crosslink-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding: 16px 22px;
+      background: linear-gradient(135deg, rgba(128,64,192,0.09), rgba(128,64,192,0.04));
+      border: 1.5px solid rgba(128,64,192,0.22);
+      border-radius: var(--r); margin-bottom: 36px;
+    }
+    .crosslink-text {
+      font-size: 0.85rem; font-weight: 700; color: var(--text-muted);
+    }
+    .crosslink-text strong { color: var(--text); font-weight: 900; }
+    .crosslink-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-weight: 800; font-size: 0.76rem;
+      padding: 8px 18px; border-radius: 100px;
+      text-decoration: none; color: #8040c0;
+      background: rgba(128,64,192,0.09);
+      border: 1.5px solid rgba(128,64,192,0.3);
+      transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap;
+    }
+    .crosslink-btn:hover { background: rgba(128,64,192,0.16); transform: translateY(-2px); }
+
+    .github-cta { display: flex; justify-content: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="page-flash"></div>
+
+  <div id="topbar">
+    <a href="../index.html" class="back-btn" id="back-link">
+      <i class="fas fa-chevron-left"></i> Wii Menu
+    </a>
+    <span class="topbar-title">Software Engineering</span>
+    <span class="topbar-badge badge-green">SE Projects</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <h1 class="pg-title">Software Engineering</h1>
+      <div class="pg-line" style="background:linear-gradient(90deg,rgba(42,140,48,0.4),transparent)"></div>
+    </div>
+
+    <div class="crosslink-banner reveal">
+      <span class="crosslink-text">Also check out <strong>Consulting Projects</strong> - NLP market research, civic data modeling, and C-suite presentations.</span>
+      <a href="projects-consulting.html" class="crosslink-btn">
+        <i class="fas fa-chart-bar"></i> View Consulting &rarr;
+      </a>
+    </div>
+
+    <div class="proj-list">
+
+      <!-- Astound Review Tracker -->
+      <div class="wii-card proj-card reveal rd1">
+        <div class="proj-accent pa-blue"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">Astound Review Tracker</div>
+              <div class="proj-sub">Real-time Google Reviews Analytics Platform</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-blue">JavaScript</span>
+            <span class="proj-badge pb-blue">Chart.js</span>
+            <span class="proj-badge pb-blue">Yext API</span>
+            <span class="proj-badge pb-blue">Google Maps API</span>
+            <span class="proj-badge pb-blue">Netlify</span>
+          </div>
+          <div class="proj-impact">
+            <span class="impact-chip ic-green">~$11K / quarter saved</span>
+            <span class="impact-chip ic-blue">50+ retail locations</span>
+            <span class="impact-chip ic-blue">7 regions tracked</span>
+            <span class="impact-chip ic-blue">4 ISP competitors benchmarked</span>
+          </div>
+          <p class="proj-desc">
+            Built for <strong>Astound Broadband's Director of Marketing</strong>, this live dashboard tracks Google Reviews across 50+ retail locations in 7 regions and benchmarks sentiment against Xfinity, Spectrum, Verizon, and AT&amp;T. Saves the marketing team 10+ hours/month and enabled ~$11K in quarterly cost savings across 50+ active users.
+          </p>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">NLP</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">REST APIs</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/ziowm/Astound-Google-Review-Tracker" target="_blank" rel="noopener" class="proj-link pl-gh">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="https://astoundgoogle.netlify.app" target="_blank" rel="noopener" class="proj-link pl-live">
+                <i class="fas fa-external-link-alt"></i> Live
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TaskFlow -->
+      <div class="wii-card proj-card reveal rd2">
+        <div class="proj-accent pa-green"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">TaskFlow</div>
+              <div class="proj-sub">Distributed Task Queue with Fault Tolerance</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-green">Python</span>
+            <span class="proj-badge pb-green">Flask</span>
+            <span class="proj-badge pb-green">Redis</span>
+            <span class="proj-badge pb-green">Docker</span>
+            <span class="proj-badge pb-green">Fly.io</span>
+          </div>
+          <p class="proj-desc">
+            A <strong>production-deployed distributed task queue</strong> built on Flask and Redis with fault-tolerant worker management, real-time job status tracking, and horizontal scaling via Docker. Deployed on Fly.io with container orchestration and persistent queue state.
+          </p>
+          <ul class="proj-bullets">
+            <li>Fault-tolerant worker pool with automatic retry logic and dead-letter queue handling.</li>
+            <li>Real-time job status API with priority queuing and worker health monitoring.</li>
+          </ul>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Distributed Systems</span>
+              <span class="tag">REST API</span>
+              <span class="tag">Containerization</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/ziowm/TaskFlow" target="_blank" rel="noopener" class="proj-link pl-gh">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="https://taskflow-api-moiz.fly.dev" target="_blank" rel="noopener" class="proj-link pl-live">
+                <i class="fas fa-external-link-alt"></i> Live
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NFL Matchup Predictor -->
+      <div class="wii-card proj-card reveal rd3">
+        <div class="proj-accent pa-orange"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">NFL Matchup Predictor</div>
+              <div class="proj-sub">XGBoost ML Model - 71% Accuracy on 1,280+ Games</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-orange">Python</span>
+            <span class="proj-badge pb-orange">XGBoost</span>
+            <span class="proj-badge pb-orange">scikit-learn</span>
+            <span class="proj-badge pb-orange">Pandas</span>
+          </div>
+          <div class="proj-impact">
+            <span class="impact-chip ic-orange">71% accuracy</span>
+            <span class="impact-chip ic-orange">1,280+ games trained</span>
+          </div>
+          <p class="proj-desc">
+            An <strong>XGBoost-powered ML pipeline</strong> trained on 1,280+ historical NFL games to predict matchup outcomes. Feature engineering includes rolling team performance metrics, home/away splits, and injury-adjusted efficiency ratings.
+          </p>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Feature Engineering</span>
+              <span class="tag">Gradient Boosting</span>
+              <span class="tag">Cross-validation</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/ziowm/NFLPredictor" target="_blank" rel="noopener" class="proj-link pl-gh">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GenAI Critical Thinking Simulation -->
+      <div class="wii-card proj-card reveal rd4">
+        <div class="proj-accent pa-red"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">GenAI Critical Thinking Simulation</div>
+              <div class="proj-sub">Python Agent Simulation - 400 Students, 4 Scenarios</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-red">Python</span>
+            <span class="proj-badge pb-red">OpenAI API</span>
+            <span class="proj-badge pb-red">Agent Simulation</span>
+            <span class="proj-badge pb-red">Research</span>
+          </div>
+          <div class="proj-impact">
+            <span class="impact-chip ic-red">400 simulated students</span>
+            <span class="impact-chip ic-red">+33.6% high-confidence gain</span>
+            <span class="impact-chip ic-red">-36.7% low-confidence loss</span>
+          </div>
+          <p class="proj-desc">
+            A <strong>Python-based multi-agent simulation</strong> modeling GenAI's impact on critical thinking across 400 student agents in 4 distinct learning scenarios. Key finding: self-confidence was the pivotal variable - GenAI amplifies existing cognitive tendencies rather than uniformly improving or degrading thinking. Developed for Pelerei LLC.
+          </p>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Behavioral Research</span>
+              <span class="tag">LLM Agents</span>
+              <span class="tag">Statistical Analysis</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/ziowm/GenAI-Critical-Thinking-Simulation" target="_blank" rel="noopener" class="proj-link pl-gh">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fantasy Draft Helper -->
+      <div class="wii-card proj-card reveal rd1">
+        <div class="proj-accent pa-teal"></div>
+        <div class="proj-body">
+          <div class="proj-head">
+            <div class="proj-title-group">
+              <div class="proj-name">Fantasy Draft Helper</div>
+              <div class="proj-sub">Chrome Extension - Real-time Draft Intelligence</div>
+            </div>
+          </div>
+          <div class="proj-badges">
+            <span class="proj-badge pb-teal">JavaScript</span>
+            <span class="proj-badge pb-teal">Chrome Extension API</span>
+            <span class="proj-badge pb-teal">Sleeper API</span>
+          </div>
+          <p class="proj-desc">
+            A <strong>Chrome extension</strong> that overlays real-time player rankings, ADP data, and positional scarcity alerts directly onto Sleeper's fantasy football draft board. Pulls live data from the Sleeper API and updates dynamically as picks are made.
+          </p>
+          <div class="proj-footer">
+            <div class="proj-tags">
+              <span class="tag">Browser Extension</span>
+              <span class="tag">DOM Manipulation</span>
+              <span class="tag">Real-time Data</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/ziowm/Fantasy-Draft-Helper" target="_blank" rel="noopener" class="proj-link pl-gh">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="github-cta reveal">
+      <a href="https://github.com/ziowm" target="_blank" rel="noopener" class="btn btn-outline">
+        <i class="fab fa-github"></i> View all on GitHub
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.04 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.getElementById('back-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const flash = document.querySelector('.page-flash');
+      flash.style.animation = 'none'; flash.style.opacity = '1';
+      const href = this.href;
+      setTimeout(() => { window.location.href = href; }, 180);
+    });
+  </script>
+</body>
+</html>

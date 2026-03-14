@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills - Moiz Uddin</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Specialization cards ── */
+    .spec-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-bottom: 30px;
+    }
+    @media (max-width: 700px) { .spec-row { grid-template-columns: 1fr; } }
+
+    .spec-card {
+      padding: 22px 20px 20px;
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .spec-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: #fff; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2),
+                  inset 0 1px 0 rgba(255,255,255,0.32);
+    }
+    .si-blue   { background: linear-gradient(135deg, #5aaef7, #2e8fe4); }
+    .si-green  { background: linear-gradient(135deg, #5dd87a, #2a8c30); }
+    .si-purple { background: linear-gradient(135deg, #d090f0, #8040c0); }
+
+    .spec-text { flex: 1; }
+    .spec-title {
+      font-weight: 900; font-size: 0.84rem;
+      color: var(--text); margin-bottom: 4px; line-height: 1.3;
+    }
+    .spec-desc {
+      font-size: 0.73rem; line-height: 1.56;
+      color: var(--text-muted); font-weight: 600;
+    }
+
+    /* ── Skill category grid ── */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 660px) {
+      .tiers-grid { grid-template-columns: 1fr; }
+      .span2 { grid-column: span 1; }
+    }
+
+    .tier-card { padding: 24px 22px; }
+
+    .tier-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tier-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+    .tier-label {
+      font-weight: 900; font-size: 0.74rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    .tier-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .tp {
+      font-weight: 800; font-size: 0.7rem;
+      border-radius: 100px; padding: 5px 13px;
+      border: 1.5px solid; letter-spacing: 0.02em;
+      transition: all 0.15s;
+      cursor: default;
+    }
+    .tp-blue {
+      color: var(--blue); background: var(--blue-dim);
+      border-color: rgba(46,143,228,0.32);
+    }
+    .tp-blue:hover { background: rgba(46,143,228,0.2); }
+    .tp-green {
+      color: #2a8c30; background: rgba(42,140,48,0.1);
+      border-color: rgba(42,140,48,0.28);
+    }
+    .tp-green:hover { background: rgba(42,140,48,0.18); }
+    .tp-purple {
+      color: #8040c0; background: rgba(128,64,192,0.1);
+      border-color: rgba(128,64,192,0.28);
+    }
+    .tp-purple:hover { background: rgba(128,64,192,0.18); }
+    .tp-orange {
+      color: #d08010; background: rgba(208,128,16,0.1);
+      border-color: rgba(208,128,16,0.28);
+    }
+    .tp-orange:hover { background: rgba(208,128,16,0.18); }
+    .tp-teal {
+      color: #0897a7; background: rgba(8,151,167,0.1);
+      border-color: rgba(8,151,167,0.28);
+    }
+    .tp-teal:hover { background: rgba(8,151,167,0.18); }
+    .tp-red {
+      color: #c0392b; background: rgba(192,57,43,0.08);
+      border-color: rgba(192,57,43,0.26);
+    }
+    .tp-red:hover { background: rgba(192,57,43,0.15); }
+
+    .span2 { grid-column: span 2; }
+
+    /* Also familiar */
+    .familiar-card { padding: 20px 22px; margin-top: 14px; }
+    .familiar-label {
+      font-weight: 900; font-size: 0.63rem; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--text-dim);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 7px;
+    }
+    .familiar-label::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--text-dim); border-radius: 50%; flex-shrink: 0;
+    }
+    .familiar-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tp-dim {
+      font-weight: 700; font-size: 0.68rem;
+      color: var(--text-dim); background: rgba(0,0,0,0.03);
+      border: 1.5px solid var(--grey);
+      border-radius: 100px; padding: 4px 12px;
+      letter-spacing: 0.02em; transition: all 0.15s; cursor: default;
+    }
+    .tp-dim:hover { border-color: var(--blue); color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="page-flash"></div>
+
+  <div id="topbar">
+    <a href="../index.html" class="back-btn" id="back-link">
+      <i class="fas fa-chevron-left"></i> Wii Menu
+    </a>
+    <span class="topbar-title">Skills</span>
+    <span class="topbar-badge badge-red">Skills Channel</span>
+  </div>
+
+  <div class="page-content">
+    <div class="pg-header reveal">
+      <h1 class="pg-title">Skills</h1>
+      <div class="pg-line" style="background:linear-gradient(90deg,rgba(220,46,46,0.35),transparent)"></div>
+    </div>
+
+    <!-- Specialization cards -->
+    <div class="spec-row">
+      <div class="wii-card spec-card reveal rd1">
+        <div class="spec-icon-wrap si-blue"><i class="fas fa-brain"></i></div>
+        <div class="spec-text">
+          <div class="spec-title">Machine Learning &amp; AI</div>
+          <div class="spec-desc">Production ML pipelines, NLP, agent simulation, LLM fine-tuning, and predictive modeling with real-world impact.</div>
+        </div>
+      </div>
+      <div class="wii-card spec-card reveal rd2">
+        <div class="spec-icon-wrap si-green"><i class="fas fa-server"></i></div>
+        <div class="spec-text">
+          <div class="spec-title">Distributed Systems &amp; Cloud</div>
+          <div class="spec-desc">Fault-tolerant architectures, container orchestration, GCP, AWS, Redis queues, and production deployments on Fly.io and Netlify.</div>
+        </div>
+      </div>
+      <div class="wii-card spec-card reveal rd3">
+        <div class="spec-icon-wrap si-purple"><i class="fas fa-chart-bar"></i></div>
+        <div class="spec-text">
+          <div class="spec-title">Data Analytics &amp; Visualization</div>
+          <div class="spec-desc">End-to-end analytics platforms, stakeholder dashboards, SEO/GA4, and executive-level data storytelling.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill tiers -->
+    <div class="tiers-grid">
+
+      <!-- Languages -->
+      <div class="wii-card tier-card reveal rd1">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:var(--blue);box-shadow:0 0 8px rgba(46,143,228,0.5)"></span>
+          <span class="tier-label" style="color:var(--blue)">Languages</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-blue">Python</span>
+          <span class="tp tp-blue">JavaScript</span>
+          <span class="tp tp-blue">TypeScript</span>
+          <span class="tp tp-blue">Java</span>
+          <span class="tp tp-blue">SQL</span>
+          <span class="tp tp-blue">HTML / CSS</span>
+          <span class="tp tp-blue">Bash</span>
+          <span class="tp tp-blue">R</span>
+          <span class="tp tp-blue">C</span>
+        </div>
+      </div>
+
+      <!-- Systems & Infrastructure -->
+      <div class="wii-card tier-card reveal rd2">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#2a8c30;box-shadow:0 0 8px rgba(42,140,48,0.5)"></span>
+          <span class="tier-label" style="color:#2a8c30">Systems &amp; Infrastructure</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-green">Linux</span>
+          <span class="tp tp-green">Docker</span>
+          <span class="tp tp-green">Kubernetes</span>
+          <span class="tp tp-green">Redis</span>
+          <span class="tp tp-green">Git</span>
+          <span class="tp tp-green">GitHub Actions</span>
+          <span class="tp tp-green">Terraform</span>
+          <span class="tp tp-green">AWS</span>
+          <span class="tp tp-green">GCP</span>
+          <span class="tp tp-green">Fly.io</span>
+          <span class="tp tp-green">Netlify</span>
+        </div>
+      </div>
+
+      <!-- Frameworks & Tools -->
+      <div class="wii-card tier-card reveal rd3">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#8040c0;box-shadow:0 0 8px rgba(128,64,192,0.5)"></span>
+          <span class="tier-label" style="color:#8040c0">Frameworks &amp; Tools</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-purple">Flask</span>
+          <span class="tp tp-purple">FastAPI</span>
+          <span class="tp tp-purple">React</span>
+          <span class="tp tp-purple">Node.js</span>
+          <span class="tp tp-purple">BeautifulSoup4</span>
+          <span class="tp tp-purple">pytest</span>
+        </div>
+      </div>
+
+      <!-- ML & Data Libraries -->
+      <div class="wii-card tier-card reveal rd4">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#d08010;box-shadow:0 0 8px rgba(208,128,16,0.5)"></span>
+          <span class="tier-label" style="color:#d08010">ML &amp; Data Libraries</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-orange">Pandas</span>
+          <span class="tp tp-orange">NumPy</span>
+          <span class="tp tp-orange">scikit-learn</span>
+          <span class="tp tp-orange">XGBoost</span>
+          <span class="tp tp-orange">PyTorch</span>
+          <span class="tp tp-orange">TensorFlow</span>
+          <span class="tp tp-orange">NLTK / VADER</span>
+          <span class="tp tp-orange">PRAW</span>
+        </div>
+      </div>
+
+      <!-- Databases & Analytics - full width -->
+      <div class="wii-card tier-card span2 reveal rd1">
+        <div class="tier-header">
+          <span class="tier-dot" style="background:#0897a7;box-shadow:0 0 8px rgba(8,151,167,0.5)"></span>
+          <span class="tier-label" style="color:#0897a7">Databases &amp; Analytics</span>
+        </div>
+        <div class="tier-pills">
+          <span class="tp tp-teal">PostgreSQL</span>
+          <span class="tp tp-teal">MySQL</span>
+          <span class="tp tp-teal">MongoDB</span>
+          <span class="tp tp-teal">DynamoDB</span>
+          <span class="tp tp-teal">SQLite</span>
+          <span class="tp tp-teal">Tableau</span>
+          <span class="tp tp-teal">Power BI</span>
+          <span class="tp tp-teal">Looker Studio</span>
+          <span class="tp tp-teal">Google Analytics (GA4)</span>
+          <span class="tp tp-teal">Chart.js</span>
+          <span class="tp tp-teal">A/B Testing</span>
+          <span class="tp tp-teal">Prometheus</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- APIs & External Services -->
+    <div class="wii-card tier-card reveal" style="margin-top:14px;">
+      <div class="tier-header">
+        <span class="tier-dot" style="background:#c0392b;box-shadow:0 0 8px rgba(192,57,43,0.5)"></span>
+        <span class="tier-label" style="color:#c0392b">APIs &amp; External Services</span>
+      </div>
+      <div class="tier-pills">
+        <span class="tp tp-red">OpenAI API (GPT-4o)</span>
+        <span class="tp tp-red">Yext Reviews API</span>
+        <span class="tp tp-red">Google Maps Places API</span>
+        <span class="tp tp-red">Google Search Console</span>
+        <span class="tp tp-red">PRAW (Reddit API)</span>
+        <span class="tp tp-red">Sleeper API</span>
+        <span class="tp tp-red">Chart.js</span>
+        <span class="tp tp-red">EmailJS</span>
+        <span class="tp tp-red">REST / RESTful APIs</span>
+        <span class="tp tp-red">gRPC</span>
+      </div>
+    </div>
+
+    <!-- Also familiar -->
+    <div class="wii-card familiar-card reveal" style="margin-top:14px;">
+      <div class="familiar-label">Also familiar with</div>
+      <div class="familiar-pills">
+        <span class="tp-dim">Chrome Extensions</span>
+        <span class="tp-dim">Excel</span>
+        <span class="tp-dim">Agent Simulation</span>
+        <span class="tp-dim">CyberPatriot</span>
+        <span class="tp-dim">iConsultancy</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('active'); obs.unobserve(e.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.getElementById('back-link').addEventListener('click', function(e) {
+      e.preventDefault();
+      const flash = document.querySelector('.page-flash');
+      flash.style.animation = 'none'; flash.style.opacity = '1';
+      const href = this.href;
+      setTimeout(() => { window.location.href = href; }, 180);
+    });
+  </script>
+</body>
+</html>
